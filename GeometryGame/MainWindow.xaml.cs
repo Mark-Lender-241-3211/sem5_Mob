@@ -30,6 +30,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         Width = Math.Min(Width, SystemParameters.WorkArea.Width * 0.96);
         Height = Math.Min(Height, SystemParameters.WorkArea.Height * 0.96);
+        LoadFigures();
         generator = new ExerciseGenerator(set, Random.Shared);
         Page.SizeChanged += (_, e) => { if (e.WidthChanged) ResizeLayout(); };
         Scroller.SizeChanged += (_, _) => ResizeLayout();

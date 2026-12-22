@@ -92,7 +92,10 @@
       </WrapPanel>
       <TextBlock x:Name="EditorNote" TextWrapping="Wrap" MinHeight="46" Foreground="{StaticResource Muted}"/>
       <Separator Background="#DCE2ED"/>
-      <TextBlock x:Name="CollectionTitle" FontSize="17" FontWeight="SemiBold" Margin="0,10,0,7"/>
+      <WrapPanel Margin="0,8,0,7">
+       <TextBlock x:Name="CollectionTitle" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
+       <Button x:Name="RemoveButton" Content="Удалить из набора" Click="RemoveFromSet" Padding="8,4" Foreground="#B82F4E"/>
+      </WrapPanel>
       <ScrollViewer x:Name="GalleryScroller" MaxHeight="160" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
        <WrapPanel x:Name="Gallery"/>
       </ScrollViewer>

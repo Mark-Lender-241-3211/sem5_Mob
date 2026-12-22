@@ -3,3 +3,8 @@
 .vs/
 *.user
 *.suo
+
+# Локальные фигуры, временные файлы и резервные копии
+figures.json
+figures.json.*.tmp
+figures.json.*.bak

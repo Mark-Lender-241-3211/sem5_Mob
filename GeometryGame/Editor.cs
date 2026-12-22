@@ -9,6 +9,58 @@ namespace GeometryGame;
 
 public partial class MainWindow
 {
+    private readonly FigureStorage storage = new(FindFiguresFile());
+
+    private static string FindFiguresFile()
+    {
+        // Запуск из VS Code, терминала или напрямую из bin.
+        for (var dir = new System.IO.DirectoryInfo(AppContext.BaseDirectory);
+             dir != null; dir = dir.Parent)
+        {
+            if (System.IO.File.Exists(System.IO.Path.Combine(dir.FullName, "GeometryGame.csproj")))
+                return System.IO.Path.Combine(dir.FullName, "figures.json");
+        }
+        // Если перенесли только готовую программу, сохраняем рядом с ней.
+        return System.IO.Path.Combine(AppContext.BaseDirectory, "figures.json");
+    }
+    private bool storageAvailable = true;
+
+    private void LoadFigures()
+    {
+        try { storage.Load(set); }
+        catch (System.Text.Json.JsonException)
+        {
+            MessageBox.Show("Файл фигур повреждён и сохранён с расширением .bak. Загружены стандартные фигуры.", "Геометрия");
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException)
+        {
+            storageAvailable = false;
+            MessageBox.Show("Не удалось открыть figures.json. Чтобы не потерять данные, сохранение отключено до перезапуска.", "Геометрия");
+        }
+    }
+
+    private bool SaveFigures(IEnumerable<Figure> figures)
+    {
+        if (storageAvailable)
+        {
+            try { storage.Save(figures); return true; }
+            catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException) { }
+        }
+        EditorNote.Foreground = Red;
+        EditorNote.Text = "Не удалось записать figures.json. Набор не изменён.";
+        return false;
+    }
+
+    private void RemoveFromSet(object sender, RoutedEventArgs e)
+    {
+        if (!set.IsCustom(drawing)) return;
+        if (!SaveFigures(set.Custom.Where(f => f != drawing))) return;
+        set.Remove(drawing);
+        ShowGallery();
+        EditorNote.Foreground = Green;
+        EditorNote.Text = "Фигура удалена. Чтобы вернуть её, нажми «Добавить в набор».";
+    }
+
     private void DrawEditor()
     {
         CanvasBoard.Children.Clear();
@@ -47,6 +99,7 @@ public partial class MainWindow
         }
         FilledCount.Text = $"Закрашено: {count} из {Figure.Cells}";
         Code.Text = drawing.Code;
+        RemoveButton.IsEnabled = set.IsCustom(drawing);
         EditorNote.Text = "Выбери фигуру из набора или создай свою.";
         EditorNote.Foreground = Grey;
     }
@@ -54,6 +107,7 @@ public partial class MainWindow
     private void ShowGallery()
     {
         Gallery.Children.Clear();
+        RemoveButton.IsEnabled = set.IsCustom(drawing);
         CollectionTitle.Text = $"Набор фигур  ·  {set.Items.Count}";
         foreach (var figure in set.Items)
         {
@@ -124,6 +178,7 @@ public partial class MainWindow
             EditorNote.Text = "Такая фигура уже есть в наборе.";
             return;
         }
+        if (!SaveFigures(set.Custom.Append(drawing))) return;
         set.Add(drawing);
         ShowGallery();
         GalleryScroller.ScrollToEnd();
