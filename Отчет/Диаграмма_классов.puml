@@ -1,0 +1,87 @@
+@startuml
+' Автор: Марк Лендер
+skinparam dpi 260
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 15
+skinparam defaultFontColor #122838
+skinparam ArrowColor #334E5D
+skinparam ArrowFontColor #17334A
+skinparam ArrowFontSize 14
+skinparam Padding 5
+hide circle
+hide empty methods
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #FFFFFF
+skinparam ClassHeaderBackgroundColor #E1F1EB
+skinparam ClassBorderColor #33586A
+skinparam ClassFontStyle bold
+skinparam nodesep 24
+skinparam ranksep 33
+skinparam linetype polyline
+class Command <<record>> {
+ +Type : string
+ +From, To : int
+ +Revision : int
+}
+class MatchServer {
+ -mode : MatchMode
+ -revision : int
+ +StartAsync()
+ -Process(Command, bool)
+ -Broadcast()
+ -PlayBotStep()
+}
+class State <<record>> {
+ +Board : string
+ +WhiteTurn : bool
+ +Moves : Step[]
+ +Revision : int
+ +LastBot : Analysis?
+}
+class Game {
+ +Outcome : string?
+ +Last : Step?
+ +TryMove(int, int) : bool
+ +OfferDraw(bool) : bool
+ +ReplyDraw(bool, bool) : bool
+ -CheckDraw(Position, Step)
+}
+class Position {
+ +Board : string
+ +White : bool
+ +Forced : int
+ +Captured : ulong
+ -Generate() : List<Step>
+ ~Apply(Step) : Position
+}
+class Step <<record struct>> {
+ +From : int
+ +To : int
+ +Taken : int
+}
+class Bot {
+ -nodes : int
+ +Choose(...) : Analysis
+ -Search(...) : int?
+ -{static} Evaluate(...) : int
+}
+class Analysis <<record>> {
+ +White : bool
+ +Step : Step
+ +Depth : int
+ +Nodes : int
+ +Score : int
+}
+MatchServer .left.> Command : читает
+MatchServer .right.> State : выдаёт
+MatchServer "1" *-down- "1" Game : game
+MatchServer ..> Bot : создаёт
+Game -down-> "1" Position : Current
+Position -left-> "0..*" Step : Legal
+Game --> "0..1" Step : Last
+Bot .left.> Position : исследует
+Bot .up.> Analysis : возвращает
+State -down-> "0..1" Analysis : LastBot
+@enduml

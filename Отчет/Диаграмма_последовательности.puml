@@ -1,0 +1,54 @@
+@startuml
+' Автор: Марк Лендер
+skinparam dpi 260
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 15
+skinparam defaultFontColor #122838
+skinparam ArrowColor #334E5D
+skinparam ArrowFontColor #17334A
+skinparam ArrowFontSize 14
+skinparam Padding 5
+hide footbox
+skinparam ParticipantBackgroundColor #E1F1EB
+skinparam ParticipantBorderColor #33586A
+skinparam ParticipantFontStyle bold
+skinparam LifeLineBorderColor #6B8292
+skinparam NoteBackgroundColor #F3F6F8
+skinparam NoteBorderColor #88A3B4
+skinparam SequenceGroupBackgroundColor #E6F3EE
+skinparam SequenceGroupBorderColor #6B8292
+participant "Белые" as W
+participant MatchServer as S
+participant Game as G
+participant Position as P
+participant "Чёрные" as B
+note over W, B : Белые: a3. Чёрные: b4, d6, h8. Ход белых. Версия r.
+W -> S : move(40, 26, r)
+S -> S : Проверка версии и цвета
+S -> G : TryMove(40, 26)
+G -> G : Поиск шага в Legal
+G -> P : Apply(a3:c5)
+P --> G : Белые, Forced = 26
+G --> S : true
+S -> S : revision = r + 1
+S --> W : State: только c5:e7
+S --> B : State: ожидание
+note over W, B : Шашка b4 отмечена как побитая. Очередь белых сохраняется.
+W -> S : move(26, 12, r + 1)
+S -> S : Проверка версии и цвета
+S -> G : TryMove(26, 12)
+G -> P : Apply(c5:e7)
+P -> P : Снять b4 и d6
+P --> G : Чёрные, Forced = −1
+G -> G : CheckWin(), CheckDraw()
+G --> S : true
+S -> S : revision = r + 2
+S --> W : State: ожидание
+S --> B : State: доступен h8–g7
+opt Запоздалая команда со старой версией
+ W -> S : move(26, 12, r + 1)
+ S --> W : State: версия r + 2 и сообщение об ошибке
+end
+@enduml

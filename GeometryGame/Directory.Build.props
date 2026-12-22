@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <Authors>ЛендерМС 241-3211</Authors>
+    <Company>ЛендерМС 241-3211</Company>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+</Project>

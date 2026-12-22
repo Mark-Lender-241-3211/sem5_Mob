@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Checkers.csproj" />
+  <Project Path="Core/Checkers.Core.csproj" />
+  <Project Path="Server/Checkers.Server.csproj" />
+  <Project Path="Checks/Checks.csproj" />
+</Solution>

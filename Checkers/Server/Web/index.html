@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101c23">
+<title>Русские шашки</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script src="/game.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+ <h1><svg viewBox="0 0 42 36" width="40" height="36" aria-hidden="true"><circle cx="15" cy="14" r="13" fill="#f3e5cf"/><circle cx="28" cy="22" r="13" fill="#366860" stroke="#99e8cb" stroke-width="2"/><circle cx="28" cy="22" r="9" stroke="#99e8cb" fill="none"/></svg>Русские шашки</h1>
+ <button class="subtle" id="rules">Правила <kbd>F1</kbd></button>
+</header>
+<div class="layout">
+ <section class="table" aria-label="Игровое поле">
+  <div class="player" id="top"></div>
+  <div id="board" aria-label="Шашечная доска"></div>
+  <div class="player" id="bottom"></div>
+ </section>
+ <aside>
+  <section id="menu" hidden>
+   <h2>Новая партия</h2>
+   <div class="modes">
+    <button data-mode="Computer" class="active">С ботом</button>
+    <button data-mode="Network">По сети</button>
+    <button data-mode="Exhibition">Два бота</button>
+   </div>
+   <p id="description"></p>
+   <div id="levels">
+    <label id="whiteChoice" hidden>Белые<select id="white"><option>Лёгкий</option><option>Средний</option><option>Сложный</option></select></label>
+    <label id="blackChoice"><span id="blackTitle">Сложность бота</span><select id="black"><option>Лёгкий</option><option selected>Средний</option><option>Сложный</option></select></label>
+   </div>
+   <button id="start" class="primary">Начать партию</button>
+  </section>
+  <section id="match">
+   <div class="eyebrow" id="mode"></div>
+   <h2 id="status" role="status">Подключение…</h2>
+   <p id="hint"></p>
+   <div id="invite" hidden>
+    <label>Адрес компьютера<select id="address"></select></label>
+    <input id="link" readonly aria-label="Ссылка на партию">
+    <button id="copy" class="primary">Скопировать ссылку</button>
+    <a id="local" target="_blank" rel="noopener">Открыть второго игрока здесь ↗</a>
+   </div>
+   <div id="analysis" class="inset" hidden><strong id="step"></strong><p id="stats"></p></div>
+   <div id="watch" hidden><button class="primary" id="pause">Пауза</button><button id="one">Один шаг</button></div>
+   <div id="drawPanel" class="inset" hidden>
+    <strong id="drawTitle"></strong>
+    <p id="drawInfo"></p>
+    <button id="offer">Предложить ничью</button>
+    <div id="reply"><button class="primary" id="accept">Принять</button><button id="decline">Отклонить</button></div>
+   </div>
+   <button id="again" class="primary" hidden>Реванш</button>
+   <button id="resign" hidden>Сдаться</button>
+   <button id="back" class="subtle" hidden>В меню</button>
+  </section>
+  <p id="notice" role="status" hidden></p>
+  <footer id="tip">Выбери шашку, затем клетку с точкой. Если можно бить, обычный ход недоступен.</footer>
+ </aside>
+</div>
+</main>
+<dialog id="help">
+ <form method="dialog"><button class="subtle" aria-label="Закрыть">×</button></form>
+ <h2>Как играть</h2>
+ <p>Белые начинают. Простая шашка ходит по диагонали на одну клетку вперёд и бьёт в обе стороны. Дамка ходит по свободной диагонали на любое расстояние.</p>
+ <p>Взятие обязательно. Выбери любой путь и закончи серию той же шашкой. На последнем ряду она сразу становится дамкой. Побитые шашки блокируют путь до конца серии.</p>
+ <h3>Как заканчивается партия</h3>
+ <p>Если нет ходов или игрок сдался, побеждает соперник. Одинаковая расстановка с той же очередью в третий раз означает ничью.</p>
+ <p>В сетевой игре на своём ходу можно предложить ничью, если позиция встретилась второй раз или у обеих сторон есть дамки. Новый ход снимает предложение.</p>
+ <details><summary>Когда срабатывает ничья по счётчику?</summary>
+ <p>Один ход считается за одну сторону, включая всю серию. Если у обоих есть дамки, без взятий и превращений допускается до 10 ходов при 2–3 фигурах, 60 при 4–5 и 120 при 6–7. При трёх и более дамках против одинокой дамки предел – 30.</p>
+ <p>Отдельно считаются ходы только дамками без взятий: 30 ходов при 4–5 фигурах или 50 при 6–7. Достаточно любого порога.</p></details>
+ <h3>Уровни ботов</h3>
+ <p>Глубина поиска – до 1, 4 или 6 ходов. В режиме «Два бота» можно поставить партию на паузу и посмотреть один прыжок или перемещение. Положительная оценка выгодна боту, сделавшему последний шаг.</p>
+</dialog>
+</body></html>

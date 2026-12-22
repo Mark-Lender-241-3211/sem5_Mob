@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>$(GameFramework)</TargetFramework></PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+    <ProjectReference Include="../Core/Checkers.Core.csproj"/>
+    <EmbeddedResource Include="Web/index.html" LogicalName="Checkers.index.html"/>
+    <EmbeddedResource Include="Web/game.js" LogicalName="Checkers.game.js"/>
+    <EmbeddedResource Include="Web/style.css" LogicalName="Checkers.style.css"/>
+  </ItemGroup>
+</Project>
